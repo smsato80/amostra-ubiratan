@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grupo de Capoeira Ubiratan | Capoeira regional em Hamamatsu</title>
+<meta name="description" content="Grupo de Capoeira Ubiratan: aulas de capoeira regional em Hamamatsu com o professor Chokito, capoeirista desde 1997. Turma de brasileiros e japoneses no Kodama Dojo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Archivo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+/* Sistema: escala tipográfica 16px × 1.25 */
+--paper: oklch(0.985 0.004 60);
+--paper-soft: oklch(0.945 0.008 55);
+--ink: oklch(0.2 0.012 30);
+--ink-soft: oklch(0.44 0.014 30);
+--brand: oklch(0.52 0.195 26);
+--brand-d: oklch(0.44 0.165 26);
+--deep: oklch(0.16 0.008 30);
+--wa: oklch(0.55 0.13 150);
+--fs-base: 16px;
+--fs-s: calc(var(--fs-base) * 0.8);
+--fs-m: var(--fs-base);
+--fs-l: calc(var(--fs-base) * 1.25);
+--fs-xl: calc(var(--fs-base) * 1.563);
+--fs-2xl:calc(var(--fs-base) * 1.953);
+--fs-hero: clamp(2.6rem, 12vw, 4.4rem);
+--radius: 6px;
+--radius-pill: 999px;
+--pad-x: clamp(20px, 5.5vw, 40px);
+--font-display: "Bebas Neue", sans-serif;
+--font-body: "Archivo", sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:var(--fs-m);line-height:1.75;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+
+/* HERO */
+.hero{background:var(--deep);color:var(--paper)}
+.hero-photo{height:min(44vh,460px);overflow:hidden}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 42%;animation:heroIn 1.1s ease-out both}
+@keyframes heroIn{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:scale(1)}}
+.hero-body{padding:26px var(--pad-x) 40px;max-width:760px}
+.brand-row{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.brand-row img{width:56px;height:56px;border-radius:50%;background:var(--paper)}
+.brand-row .brand-name{font-family:var(--font-display);font-size:var(--fs-xl);letter-spacing:.05em;line-height:1.05;color:var(--paper)}
+.brand-row .brand-name small{display:block;font-family:var(--font-body);font-weight:700;font-size:var(--fs-s);letter-spacing:.3em;color:var(--brand)}
+.hero-place{font-size:var(--fs-s);letter-spacing:.12em;color:var(--paper-soft);border-left:3px solid var(--brand);padding-left:10px;margin-bottom:18px}
+.hero h1{font-family:var(--font-display);font-size:var(--fs-hero);line-height:1.04;letter-spacing:.015em}
+.hero h1 .hl{color:var(--brand)}
+.hero-sub{margin-top:14px;font-size:var(--fs-m);color:oklch(0.92 0.008 60);max-width:34em}
+.hero-fact{margin-top:16px;font-size:var(--fs-m);color:var(--paper-soft)}
+.hero-fact strong{font-family:var(--font-display);font-size:var(--fs-2xl);color:var(--brand);letter-spacing:.04em}
+.hero-cta{margin-top:22px;display:flex;flex-direction:column;gap:12px;max-width:420px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:14px 22px;border-radius:var(--radius-pill);font-weight:700;font-size:var(--fs-m);text-decoration:none;text-align:center;transition:transform.18s ease,background-color.18s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(1px)}
+.btn-main{background:var(--wa);color:oklch(0.99 0 0)}
+.btn-ghost{background:transparent;color:var(--paper);border:1.5px solid oklch(0.78 0.015 55)}
+.btn-dark{background:var(--deep);color:var(--paper)}
+.btn-brand{background:var(--brand);color:oklch(0.99 0 0)}
+
+/* SEÇÕES */
+section{padding:64px var(--pad-x);max-width:860px;margin:0 auto}
+.sec-head{margin-bottom:30px}
+.sec-head h2{font-family:var(--font-display);font-size:var(--fs-2xl);line-height:1.15;letter-spacing:.02em;color:var(--ink)}
+.sec-head p{margin-top:10px;color:var(--ink-soft);max-width:36em}
+.sec-photo{margin-top:28px;overflow:hidden;border-radius:var(--radius)}
+.sec-photo img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform.35s ease}
+.sec-photo:hover img{transform:scale(1.02)}
+
+/* Sobre: texto + logo */
+.about-grid{display:grid;gap:28px}
+.about-logo{max-width:300px;margin:0 auto}
+.about-logo img{width:100%;height:auto}
+.about-text p{color:var(--ink-soft);max-width:38em}
+.about-text p + p{margin-top:14px}
+.about-text p strong{color:var(--ink)}
+
+/* Lista editorial */
+.care-list{border-top:1.5px solid var(--brand-d)}
+.care-item{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;padding:26px 2px;border-bottom:1px solid oklch(0.88 0.01 55)}
+.care-item .num{font-family:var(--font-display);font-size:var(--fs-xl);color:var(--brand-d);line-height:1.25}
+.care-item h3{font-size:var(--fs-l);font-weight:700;color:var(--ink);line-height:1.4}
+.care-item p{grid-column:2;color:var(--ink-soft);max-width:38em}
+
+/* Professor */
+.teacher-photo{overflow:hidden;border-radius:var(--radius);margin-bottom:28px}
+.teacher-photo img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 30%;transition:transform.35s ease}
+.teacher-photo:hover img{transform:scale(1.02)}
+.quote{margin-top:26px;border-left:3px solid var(--brand);padding-left:16px}
+.quote p{font-size:var(--fs-l);font-weight:500;line-height:1.55;color:var(--ink)}
+.quote cite{display:block;margin-top:8px;font-style:normal;font-size:var(--fs-s);letter-spacing:.08em;color:var(--ink-soft)}
+
+/* Faixa do batizado */
+.event{background:var(--brand);color:oklch(0.99 0 0);max-width:none;padding:56px var(--pad-x) 62px}
+.event-in{max-width:860px;margin:0 auto}
+.event h2{font-family:var(--font-display);font-size:var(--fs-2xl);line-height:1.15;letter-spacing:.02em}
+.event p{margin-top:14px;max-width:36em;font-weight:500}
+.event-grid{display:grid;gap:26px;margin-top:28px}
+.event-flyer{max-width:340px}
+.event-flyer img{width:100%;height:auto;border-radius:var(--radius)}
+.event-cta{display:flex;flex-direction:column;gap:12px;max-width:420px;margin-top:6px}
+
+/* Galeria */
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gallery figure{overflow:hidden;border-radius:var(--radius)}
+.gallery img{width:100%;height:100%;aspect-ratio:1/1;object-fit:cover;transition:transform.35s ease}
+.gallery figure:hover img{transform:scale(1.03)}
+.gallery .wide{grid-column:1 / -1}
+.gallery .wide img{aspect-ratio:4/3}
+
+/* Info */
+.info-list{display:grid;gap:0;border-top:1.5px solid var(--brand-d)}
+.info-row{display:grid;grid-template-columns:110px 1fr;gap:14px;padding:16px 2px;border-bottom:1px solid oklch(0.88 0.01 55)}
+.info-row dt{font-weight:700;color:var(--brand-d)}
+.info-row dd{color:var(--ink)}
+.info-row a{text-decoration:none;font-weight:700;background-image:linear-gradient(currentColor,currentColor);background-size:0% 1.5px;background-repeat:no-repeat;background-position:left bottom;transition:background-size.25s ease}
+.info-row a:hover{background-size:100% 1.5px}
+
+/* Fechamento */
+.closing{background:var(--deep);color:var(--paper);max-width:none;padding:0}
+.closing-photo{height:min(42vh,400px);overflow:hidden}
+.closing-photo img{width:100%;height:100%;object-fit:cover;object-position:center 35%}
+.closing-body{padding:52px var(--pad-x) 60px;max-width:860px;margin:0 auto}
+.closing-body h2{font-family:var(--font-display);font-size:var(--fs-2xl);line-height:1.15;letter-spacing:.02em}
+.closing-body p{margin-top:14px;color:oklch(0.92 0.008 60);max-width:36em}
+.closing-cta{margin-top:28px;display:flex;flex-direction:column;gap:12px;max-width:420px}
+
+footer{padding:30px var(--pad-x) 40px;text-align:center;font-size:var(--fs-s);color:var(--ink-soft);line-height:2}
+footer .credit{border-top:1px solid oklch(0.88 0.01 55);padding-top:20px}
+
+@media (min-width:720px){
+.about-grid{grid-template-columns:1fr 300px;align-items:center}
+.event-grid{grid-template-columns:340px 1fr;align-items:start}
+}
+
+@media (prefers-reduced-motion: reduce){
+*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+<div class="hero-photo">
+<img src="fotos/palco-roda.jpg" alt="Apresentação do Grupo de Capoeira Ubiratan em palco: dois alunos jogando, berimbau, atabaque e pandeiro, com o logo do grupo ao fundo (foto real do grupo, via Portal Japão)" fetchpriority="high">
+</div>
+<div class="hero-body">
+<div class="brand-row">
+<img src="fotos/logo-ubiratan.png" alt="Logo oficial do Grupo de Capoeira Ubiratan: árvore dentro de um círculo, com as bandeiras do Brasil e do Japão">
+<div class="brand-name">CAPOEIRA UBIRATAN<small>GRUPO DE CAPOEIRA · HAMAMATSU</small></div>
+</div>
+<p class="hero-place">AULAS NO KODAMA DOJO · TURMA DE BRASILEIROS E JAPONESES</p>
+<h1>CAPOEIRA REGIONAL EM <span class="hl">HAMAMATSU</span></h1>
+<p class="hero-sub">Roda, berimbau e ginga com o professor Chokito. Um pedaço do Brasil que se encontra toda semana em Hamamatsu, com gente daqui e gente que chegou de longe.</p>
+<p class="hero-fact"><strong>DESDE 1997</strong> o professor vive a capoeira, e trouxe a roda pra Hamamatsu</p>
+<div class="hero-cta">
+<a class="btn btn-main" href="https://wa.me/817022322206">Falar com o professor no WhatsApp</a>
+<a class="btn btn-ghost" href="https://www.instagram.com/sede_capoeira_ubiratan/">Ver o grupo no Instagram</a>
+</div>
+</div>
+</header>
+
+<!-- SOBRE -->
+<section>
+<div class="sec-head">
+<h2>UM GRUPO QUE NASCEU DA RODA</h2>
+</div>
+<div class="about-grid">
+<div class="about-text">
+<p>O <strong>Grupo de Capoeira Ubiratan</strong> tem sede em Hamamatsu e roda também em <strong>Toyohashi, Fukui e no Brasil</strong>. A turma mistura brasileiros e japoneses em volta do berimbau, do jeito que a capoeira sempre foi: música, jogo e comunidade.</p>
+<p>O grupo foi fundado há cerca de 2 anos pelo professor Chokito. O nome vem da língua tupi e a árvore do logo marca a raiz que o grupo quer criar no Japão: cultura brasileira com endereço fixo, pra quem mora longe de casa e pra quem quer conhecer o Brasil de perto.</p>
+</div>
+<figure class="about-logo"><img src="fotos/logo-ubiratan.png" alt="Logo oficial do Grupo de Capoeira Ubiratan em tamanho grande"></figure>
+</div>
+<div class="care-list" style="margin-top:36px">
+<div class="care-item">
+<span class="num">1</span>
+<h3>Quatro rodas, um grupo só</h3>
+<p>Sede em Hamamatsu e unidades em Toyohashi, Fukui e no Brasil. Quem treina aqui faz parte de uma roda que atravessa o oceano.</p>
+</div>
+<div class="care-item">
+<span class="num">2</span>
+<h3>Brasileiro e japonês no mesmo jogo</h3>
+<p>As aulas são de capoeira regional e juntam as duas comunidades de Hamamatsu. A cidade tem uma das maiores comunidades brasileiras do Japão, e a roda é um dos lugares onde os dois lados se encontram.</p>
+</div>
+<div class="care-item">
+<span class="num">3</span>
+<h3>O batizado virou notícia</h3>
+<p>O Batizado e Troca de Cordas do grupo em Hamamatsu foi matéria no Portal Japão, com a roda cheia e aluno recebendo corda nova.</p>
+</div>
+</div>
+</section>
+
+<!-- PROFESSOR -->
+<section>
+<div class="sec-head">
+<h2>O PROFESSOR: CHOKITO</h2>
+<p>Quem comanda a roda é o Alessandro, e a história dele com a capoeira é mais antiga que o próprio grupo.</p>
+</div>
+<figure class="teacher-photo"><img src="fotos/professor-chokito.jpg" alt="Professor Chokito sorrindo com o microfone na mão, em frente ao banner com a frase dele (foto real, via Portal Japão)"></figure>
+<div class="about-text">
+<p><strong>Alessandro José da Silva</strong>, o Chokito, é brasileiro de Arujá, São Paulo. Começou na capoeira em <strong>1997</strong> e nunca mais saiu da roda. Mora no Japão há mais de 7 anos e, há cerca de 2 anos, fundou o Grupo de Capoeira Ubiratan pra ensinar em Hamamatsu.</p>
+<p>É ele quem toca, canta, corrige a ginga e recebe quem chega pela primeira vez. A frase que ele assina está no banner do grupo e no convite do batizado:</p>
+</div>
+<blockquote class="quote">
+<p>"A verdadeira força de um guerreiro não está em suas armas, mas sim em seu interior."</p>
+<cite>PROF. CHOKITO</cite>
+</blockquote>
+</section>
+
+<!-- AULAS -->
+<section>
+<div class="sec-head">
+<h2>AULAS EM HAMAMATSU</h2>
+<p>As aulas acontecem no Kodama Dojo, em Chuo-ku. Os dias e horários da turma mudam conforme o calendário do dojo, e o professor passa a grade certa pelo WhatsApp, sem compromisso.</p>
+</div>
+<dl class="info-list">
+<div class="info-row"><dt>Local</dt><dd>Kodama Dojo, 2F</dd></div>
+<div class="info-row"><dt>Endereço</dt><dd>〒433-8114 Hamamatsu, Chuo-ku, Aoihigashi 2-16-8</dd></div>
+<div class="info-row"><dt>Horários</dt><dd>Dias e horários pelo WhatsApp</dd></div>
+<div class="info-row"><dt>Turma</dt><dd>Brasileiros e japoneses, capoeira regional</dd></div>
+<div class="info-row"><dt>WhatsApp</dt><dd><a href="https://wa.me/817022322206">070-2232-2206</a></dd></div>
+</dl>
+<figure class="sec-photo"><img src="fotos/lic-atabaque-cor.jpg" alt="Mãos tocando o atabaque com berimbaus ao fundo em uma roda de capoeira (foto ilustrativa, Unsplash)"></figure>
+<div class="hero-cta" style="margin-top:26px">
+<a class="btn btn-main" href="https://wa.me/817022322206">Perguntar os horários no WhatsApp</a>
+</div>
+</section>
+
+<!-- BATIZADO -->
+<div class="event">
+<div class="event-in">
+<h2>BATIZADO E TROCA DE CORDAS</h2>
+<p>É o dia grande da capoeira: o aluno novo é batizado na roda e quem treinou o ano inteiro troca a corda. O grupo fez sua inauguração com batizado em Hamamatsu, em dezembro de 2024, e o evento mais recente do grupo na cidade virou matéria no Portal Japão.</p>
+<div class="event-grid">
+<figure class="event-flyer"><img src="fotos/flyer-batizado.jpg" alt="Flyer oficial do Batizado e Troca de Cordas e da inauguração do Grupo de Capoeira Ubiratan, com o logo do grupo e o nome do professor Chokito (material oficial do grupo)"></figure>
+<div>
+<p>Quem quer conhecer o grupo de perto pode chamar o professor e aparecer na próxima roda. A primeira conversa é pelo WhatsApp.</p>
+<div class="event-cta">
+<a class="btn btn-dark" href="https://wa.me/817022322206">Quero conhecer o grupo</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- GALERIA -->
+<section>
+<div class="sec-head">
+<h2>A RODA É ASSIM</h2>
+<p>Fotos ilustrativas de rodas de capoeira, pra mostrar o clima da aula: o jogo ao pé do berimbau, o atabaque, a bananeira e a ginga. As fotos do grupo mesmo estão no Instagram da sede.</p>
+</div>
+<div class="gallery">
+<figure class="wide"><img src="fotos/lic-roda.jpg" alt="Roda de capoeira ao ar livre no Japão, com bateria de berimbau e atabaque e dois jogadores no meio (foto ilustrativa, Unsplash)"></figure>
+<figure><img src="fotos/lic-berimbau.jpg" alt="Close das mãos tocando berimbau, com a cabaça pintada (foto ilustrativa, Unsplash)"></figure>
+<figure><img src="fotos/lic-jogo.jpg" alt="Dois capoeiristas jogando baixo, ao pé do berimbau, em preto e branco (foto ilustrativa, Unsplash)"></figure>
+<figure><img src="fotos/lic-bananeira.jpg" alt="Capoeirista de bananeira no meio da roda, em preto e branco (foto ilustrativa, Unsplash)"></figure>
+<figure><img src="fotos/lic-ginga.jpg" alt="Capoeirista na ginga, de calça branca e corda na cintura, em preto e branco (foto ilustrativa, Unsplash)"></figure>
+<figure class="wide"><img src="fotos/lic-atabaque.jpg" alt="Músico tocando atabaque com berimbaus ao lado, em preto e branco (foto ilustrativa, Unsplash)"></figure>
+</div>
+</section>
+
+<!-- INFO -->
+<section>
+<div class="sec-head">
+<h2>INFORMAÇÕES</h2>
+</div>
+<dl class="info-list">
+<div class="info-row"><dt>WhatsApp</dt><dd><a href="https://wa.me/817022322206">070-2232-2206</a></dd></div>
+<div class="info-row"><dt>Instagram</dt><dd><a href="https://www.instagram.com/sede_capoeira_ubiratan/">@sede_capoeira_ubiratan</a></dd></div>
+<div class="info-row"><dt>Professor</dt><dd><a href="https://www.instagram.com/prof.chokito/">@prof.chokito</a></dd></div>
+<div class="info-row"><dt>Aulas</dt><dd>Kodama Dojo, Aoihigashi 2-16-8, 2F, Chuo-ku, Hamamatsu</dd></div>
+<div class="info-row"><dt>Unidades</dt><dd>Hamamatsu (sede), Toyohashi, Fukui e Brasil</dd></div>
+</dl>
+</section>
+
+<!-- FECHAMENTO -->
+<div class="closing">
+<div class="closing-photo">
+<img src="fotos/lic-bateria.jpg" alt="Bateria de capoeira cantando e tocando berimbau em roda ao ar livre no Japão (foto ilustrativa, Unsplash)">
+</div>
+<div class="closing-body">
+<h2>VEM PRA RODA</h2>
+<p>Se você mora em Hamamatsu e sente falta do Brasil, ou se é japonês e quer conhecer a capoeira de perto, a roda do Ubiratan tem lugar pra você. Chama o professor Chokito no WhatsApp e combina a primeira aula.</p>
+<div class="closing-cta">
+<a class="btn btn-main" href="https://wa.me/817022322206">Chamar o Chokito no WhatsApp</a>
+<a class="btn btn-brand" href="https://www.instagram.com/sede_capoeira_ubiratan/">Seguir @sede_capoeira_ubiratan</a>
+</div>
+</div>
+</div>
+
+<footer>
+<div class="credit">
+Fotos reais do grupo: apresentação em palco e professor Chokito (Portal Japão, matérias do grupo); flyer e logo são material oficial do grupo. Fotos da galeria, da seção de aulas e do fechamento: ilustrativas, de rodas de capoeira (Unsplash: Rafik Wahba, Sebastián Brito e Pedro Miguel Aires).<br>
+Esta página é uma amostra criada pela SatoTech.
+</div>
+<div class="selo-site-demonstrativo" role="note" style="box-sizing:border-box;width:100%;margin-top:14px;padding:12px 18px 14px;border-top:1px solid rgba(128,128,128,.35);text-align:center;font-size:12px;line-height:1.7;letter-spacing:.03em;opacity:.85;">Site demonstrativo criado pela SatoTech. Esta não é a página oficial da loja.</div>
+</footer>
+
+</body>
+</html>
